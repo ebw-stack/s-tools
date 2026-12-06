@@ -43,10 +43,18 @@ function isWeightMarginIncluded() {
     return el ? el.checked : true;
 }
 
-// 면세(VAT 환급)가 되지 않으면 현지 부가세를 원가에 그대로 포함한다
-function getVatDivisor(checkboxId, vatRate) {
-    const el = document.getElementById(checkboxId);
-    return el && el.checked ? 1 : vatRate;
+// 부가세 구분별 현지가 나눗셈 계수 (환급받는 VAT만큼 원가에서 제외)
+// 표준: 🇩🇪19% / 🇬🇧20%, 식품 면세: 🇩🇪7% / 🇬🇧0%, 면세 불가: 환급 없음(현지가 그대로)
+const vatDivisors = {
+    standard: { de: 1.19, uk: 1.20 },
+    food:     { de: 1.07, uk: 1.00 },
+    none:     { de: 1,    uk: 1 }
+};
+
+function getVatDivisor(country) {
+    const checked = document.querySelector('input[name="vatType"]:checked');
+    const type = checked ? checked.value : "standard";
+    return vatDivisors[type][country];
 }
 
 function getWeight() {

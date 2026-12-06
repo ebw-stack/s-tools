@@ -289,13 +289,17 @@
                 </div>
             </div>
             <div class="vat-row">
-                <label class="checkbox-label" for="deTaxable">
-                    <input type="checkbox" id="deTaxable" onchange="calculateDE()">
-                    🇩🇪 면세 불가 (VAT 19% 포함)
+                <label class="checkbox-label" for="vatStandard">
+                    <input type="radio" name="vatType" id="vatStandard" value="standard" checked onchange="calculateDE(); calculateUK()">
+                    표준 (🇩🇪19% / 🇬🇧20%)
                 </label>
-                <label class="checkbox-label" for="ukTaxable">
-                    <input type="checkbox" id="ukTaxable" onchange="calculateUK()">
-                    🇬🇧 면세 불가 (VAT 20% 포함)
+                <label class="checkbox-label" for="vatFood">
+                    <input type="radio" name="vatType" id="vatFood" value="food" onchange="calculateDE(); calculateUK()">
+                    식품 면세 (🇩🇪7% / 🇬🇧0%)
+                </label>
+                <label class="checkbox-label" for="vatNone">
+                    <input type="radio" name="vatType" id="vatNone" value="none" onchange="calculateDE(); calculateUK()">
+                    면세 불가 (🇩🇪🇬🇧 0%)
                 </label>
             </div>
         </div>
@@ -333,9 +337,9 @@
 
     <script src="js/nav.js?v=1"></script>
     <script src="js/data.js?v=3"></script>
-    <script src="js/utils.js?v=11"></script>
-    <script src="js/calculator.js?v=6"></script>
-    <script src="js/app.js?v=6"></script>
+    <script src="js/utils.js?v=12"></script>
+    <script src="js/calculator.js?v=7"></script>
+    <script src="js/app.js?v=7"></script>
 
 </body>
 </html>
